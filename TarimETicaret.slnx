@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TarimETicaret.API/TarimETicaret.API.csproj" />
+  <Project Path="TarimETicaret.Business/TarimETicaret.Business.csproj" />
+  <Project Path="TarimETicaret.Data/TarimETicaret.Data.csproj" />
+  <Project Path="TarimETicaret.Entity/TarimETicaret.Entity.csproj" />
+  <Project Path="TarimETicaret.Web/TarimETicaret.Web.csproj" />
+</Solution>

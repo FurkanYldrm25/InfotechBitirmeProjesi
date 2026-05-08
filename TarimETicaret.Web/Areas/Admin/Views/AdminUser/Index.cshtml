@@ -1,0 +1,62 @@
+﻿@model IEnumerable<UserWithRoleDto>
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="text-muted mb-0">Toplam <strong>@Model.Count()</strong> kullanıcı</p>
+</div>
+
+<div class="admin-table">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th>Ad Soyad</th>
+                <th>E-posta</th>
+                <th>Rol</th>
+                <th>Kayıt Tarihi</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td><strong>@user.FirstName @user.LastName</strong></td>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (user.Role == "Admin")
+                        {
+                            <span class="order-status status-confirmed">Admin</span>
+                        }
+                        else
+                        {
+                            <span class="order-status status-pending">Customer</span>
+                        }
+                    </td>
+                    <td>@user.CreatedAt.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <form asp-controller="AdminUser" asp-action="ChangeRole" asp-area="Admin" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            @if (user.Role == "Admin")
+                            {
+                                <input type="hidden" name="newRole" value="Customer" />
+                                <button type="submit" class="btn-accent" style="font-size: 0.8rem; padding: 4px 12px;" onclick="return confirm('Bu kullanıcıyı Customer rolüne düşürmek istediğinize emin misiniz?')">
+                                    <i class="bi bi-arrow-down-circle me-1"></i>Customer Yap
+                                </button>
+                            }
+                            else
+                            {
+                                <input type="hidden" name="newRole" value="Admin" />
+                                <button type="submit" class="btn-primary-custom" style="font-size: 0.8rem; padding: 4px 12px;" onclick="return confirm('Bu kullanıcıyı Admin yapmak istediğinize emin misiniz?')">
+                                    <i class="bi bi-arrow-up-circle me-1"></i>Admin Yap
+                                </button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

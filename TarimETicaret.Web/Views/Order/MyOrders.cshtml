@@ -1,0 +1,99 @@
+﻿@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Siparişlerim";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-bag-check-fill me-2"></i>Siparişlerim</h1>
+        <p>Geçmiş siparişlerinizi takip edin.</p>
+    </div>
+</div>
+
+<div class="container" style="padding: 30px 0;">
+    <div class="row">
+        <!-- Sol Menü -->
+        <div class="col-lg-3 mb-4">
+            <div class="order-card account-menu">
+                <a asp-controller="Account" asp-action="Profile" class="account-menu-item">
+                    <i class="bi bi-person-fill"></i> Profilim
+                </a>
+                <a asp-controller="Order" asp-action="MyOrders" class="account-menu-item active">
+                    <i class="bi bi-bag-fill"></i> Siparişlerim
+                </a>
+                <a asp-controller="Account" asp-action="ChangePassword" class="account-menu-item">
+                    <i class="bi bi-key-fill"></i> Şifre Değiştir
+                </a>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="account-menu-item account-menu-logout">
+                        <i class="bi bi-box-arrow-right"></i> Çıkış Yap
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sağ İçerik -->
+        <div class="col-lg-9">
+            @if (Model.Any())
+            {
+                @foreach (var order in Model)
+                {
+                    <div class="order-card">
+                        <div class="row align-items-center">
+                            <div class="col-lg-3 col-md-6 mb-2 mb-lg-0">
+                                <small class="text-muted d-block">Sipariş No</small>
+                                <strong>#@order.Id</strong>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-2 mb-lg-0">
+                                <small class="text-muted d-block">Tarih</small>
+                                <strong>@order.OrderDate.ToString("dd MMMM yyyy")</strong>
+                            </div>
+                            <div class="col-lg-2 col-md-4 mb-2 mb-lg-0">
+                                <small class="text-muted d-block">Tutar</small>
+                                <strong style="color: var(--primary-dark);">@order.TotalAmount.ToString("N2") ₺</strong>
+                            </div>
+                            <div class="col-lg-2 col-md-4 mb-2 mb-lg-0">
+                                <small class="text-muted d-block">Durum</small>
+                                @switch (order.OrderStatus)
+                                {
+                                    case OrderStatus.Pending:
+                                        <span class="order-status status-pending">Beklemede</span>
+                                        break;
+                                    case OrderStatus.Confirmed:
+                                        <span class="order-status status-confirmed">Onaylandı</span>
+                                        break;
+                                    case OrderStatus.Shipped:
+                                        <span class="order-status status-shipped">Kargoda</span>
+                                        break;
+                                    case OrderStatus.Completed:
+                                        <span class="order-status status-completed">Tamamlandı</span>
+                                        break;
+                                    case OrderStatus.Cancelled:
+                                        <span class="order-status status-cancelled">İptal Edildi</span>
+                                        break;
+                                }
+                            </div>
+                            <div class="col-lg-2 col-md-4 text-lg-end">
+                                <a asp-controller="Order" asp-action="OrderDetail" asp-route-id="@order.Id" class="btn-accent">
+                                    <i class="bi bi-eye-fill me-1"></i>Detay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="bi bi-bag-x d-block"></i>
+                    <h4>Henüz Siparişiniz Yok</h4>
+                    <p class="text-muted">Henüz bir sipariş oluşturmadınız. Hemen alışverişe başlayın!</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn-primary-custom mt-2">
+                        <i class="bi bi-box-seam-fill me-2"></i>Ürünleri Keşfet
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

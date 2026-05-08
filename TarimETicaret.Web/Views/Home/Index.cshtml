@@ -1,0 +1,108 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1>Tarımın Gücü, Teknolojinin Güvencesiyle</h1>
+                <p>Pulluklar, sulama sistemleri, makine yağları ve yedek parçalar... Tarladan sofraya uzanan yolculukta yanınızdayız. Kaliteli ekipmanlar, uygun fiyatlar.</p>
+                <a asp-controller="Product" asp-action="Index" class="hero-btn">
+                    <i class="bi bi-box-seam-fill me-2"></i>Ürünleri Keşfet
+                </a>
+            </div>
+            <div class="col-lg-5 text-center mt-4 mt-lg-0">
+                <i class="bi bi-tractor" style="font-size: 12rem; opacity: 0.15; color: white;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Kategoriler -->
+<section class="category-section">
+    <div class="container">
+        <h2 class="section-title">Ürün Kategorileri</h2>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <a asp-controller="Product" asp-action="Index" asp-route-categoryId="1" style="text-decoration:none;">
+                    <div class="category-card">
+                        <i class="bi bi-gear-wide-connected"></i>
+                        <h5>Toprak İşleme</h5>
+                        <p>Pulluklar, diskaro, rotavatör ve daha fazlası</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <a asp-controller="Product" asp-action="Index" asp-route-categoryId="2" style="text-decoration:none;">
+                    <div class="category-card">
+                        <i class="bi bi-droplet-fill"></i>
+                        <h5>Sulama Sistemleri</h5>
+                        <p>Damlama, yağmurlama ve sulama ekipmanları</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <a asp-controller="Product" asp-action="Index" asp-route-categoryId="3" style="text-decoration:none;">
+                    <div class="category-card">
+                        <i class="bi bi-tools"></i>
+                        <h5>Yedek Parça</h5>
+                        <p>Traktör ve makine yedek parçaları</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <a asp-controller="Product" asp-action="Index" asp-route-categoryId="4" style="text-decoration:none;">
+                    <div class="category-card">
+                        <i class="bi bi-fuel-pump-fill"></i>
+                        <h5>Makine Yağları</h5>
+                        <p>Motor, hidrolik ve şanzıman yağları</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Neden Biz -->
+<section style="padding: 60px 0; background: var(--bg-white);">
+    <div class="container">
+        <h2 class="section-title">Neden Bizi Tercih Etmelisiniz?</h2>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center p-4">
+                    <i class="bi bi-shield-check" style="font-size: 3rem; color: var(--primary);"></i>
+                    <h5 class="mt-3">Güvenilir Ürünler</h5>
+                    <p class="text-muted">Tüm ürünlerimiz orijinal ve garantili. Kaliteden ödün vermiyoruz.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center p-4">
+                    <i class="bi bi-truck" style="font-size: 3rem; color: var(--primary);"></i>
+                    <h5 class="mt-3">Hızlı Teslimat</h5>
+                    <p class="text-muted">Siparişleriniz en kısa sürede kapınıza ulaşır. Türkiye geneli kargo.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center p-4">
+                    <i class="bi bi-headset" style="font-size: 3rem; color: var(--primary);"></i>
+                    <h5 class="mt-3">Teknik Destek</h5>
+                    <p class="text-muted">Uzman ekibimiz ile satış öncesi ve sonrası teknik destek sağlıyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section style="padding: 60px 0; background: linear-gradient(135deg, var(--primary-dark), var(--primary));">
+    <div class="container text-center">
+        <h2 style="font-family: var(--font-heading); color: white; font-size: 2rem; margin-bottom: 12px;">Tarımda Doğru Ekipman, Verimli Hasat</h2>
+        <p style="color: rgba(255,255,255,0.85); font-size: 1.1rem; max-width: 600px; margin: 0 auto 24px;">İhtiyacınız olan tüm tarım ekipmanlarını uygun fiyatlarla sunuyoruz. Hemen alışverişe başlayın!</p>
+        <a asp-controller="Product" asp-action="Index" class="hero-btn">
+            <i class="bi bi-cart3 me-2"></i>Alışverişe Başla
+        </a>
+    </div>
+</section>

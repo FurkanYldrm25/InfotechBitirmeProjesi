@@ -1,0 +1,129 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Ürünler";
+    var categories = ViewBag.Categories as IEnumerable<Category>;
+    var selectedCategory = ViewBag.SelectedCategory as int?;
+    var searchTerm = ViewBag.SearchTerm as string;
+    var sortBy = ViewBag.SortBy as string;
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Ürünlerimiz</h1>
+        <p>İhtiyacınız olan tarım ekipmanlarını keşfedin.</p>
+    </div>
+</div>
+
+<div class="container" style="padding: 30px 0;">
+    <div class="row g-4">
+        <!-- Filtre Sidebar -->
+        <div class="col-lg-3">
+            <div class="filter-sidebar">
+                <h5><i class="bi bi-funnel-fill me-2"></i>Filtrele</h5>
+
+                <form asp-controller="Product" asp-action="Index" method="get">
+                    <!-- Kategori Filtresi -->
+                    <div class="mb-3">
+                        <label class="form-label">Kategori</label>
+                        <select name="categoryId" class="form-select">
+                            <option value="">Tüm Kategoriler</option>
+                            @if (categories != null)
+                            {
+                                @foreach (var cat in categories)
+                                {
+                                    <option value="@cat.Id" selected="@(selectedCategory == cat.Id)">@cat.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Arama -->
+                    <div class="mb-3">
+                        <label class="form-label">Ürün Ara</label>
+                        <input type="text" name="search" class="form-control" placeholder="Ürün adı..." value="@searchTerm" />
+                    </div>
+
+                    <!-- Sıralama -->
+                    <div class="mb-3">
+                        <label class="form-label">Sıralama</label>
+                        <select name="sortBy" class="form-select">
+                            <option value="newest" selected="@(sortBy == "newest" || sortBy == null)">En Yeni</option>
+                            <option value="price_asc" selected="@(sortBy == "price_asc")">Fiyat: Düşükten Yükseğe</option>
+                            <option value="price_desc" selected="@(sortBy == "price_desc")">Fiyat: Yüksekten Düşüğe</option>
+                            <option value="name_asc" selected="@(sortBy == "name_asc")">İsim: A-Z</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary-custom w-100">
+                        <i class="bi bi-search me-2"></i>Filtrele
+                    </button>
+
+                    @if (selectedCategory != null || !string.IsNullOrEmpty(searchTerm) || !string.IsNullOrEmpty(sortBy))
+                    {
+                        <a asp-controller="Product" asp-action="Index" class="btn-outline-custom w-100 mt-2 d-block text-center">
+                            <i class="bi bi-x-circle me-1"></i>Filtreleri Temizle
+                        </a>
+                    }
+                </form>
+            </div>
+        </div>
+
+        <!-- Ürün Listesi -->
+        <div class="col-lg-9">
+            @if (Model.Any())
+            {
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <p class="text-muted mb-0" style="font-size: 0.9rem;">
+                        <strong>@Model.Count()</strong> ürün bulundu
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    @foreach (var product in Model)
+                    {
+                        <div class="col-lg-4 col-md-6">
+                            <div class="product-card">
+                                @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                {
+                                    <img src="@product.ImageUrl" alt="@product.Name" class="product-card-img" />
+                                }
+                                else
+                                {
+                                    <div class="product-card-img d-flex align-items-center justify-content-center" style="background: var(--bg-cream);">
+                                        <i class="bi bi-image" style="font-size: 3rem; color: var(--border-color);"></i>
+                                    </div>
+                                }
+                                <div class="product-card-body">
+                                    <span class="product-card-category">@product.Category?.Name</span>
+                                    <h5 class="product-card-title">
+                                        <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id">@product.Name</a>
+                                    </h5>
+                                    <p class="product-card-description">@product.Description</p>
+                                    <div class="product-card-footer">
+                                        <span class="product-price">
+                                            @product.Price.ToString("N2") ₺
+                                        </span>
+                                        <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id" class="btn-accent">
+                                            <i class="bi bi-eye-fill me-1"></i>İncele
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="bi bi-search d-block"></i>
+                    <h4>Ürün Bulunamadı</h4>
+                    <p class="text-muted">Arama kriterlerinize uygun ürün bulunamadı. Filtreleri değiştirmeyi deneyin.</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn-primary-custom mt-2">
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>Tüm Ürünleri Göster
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

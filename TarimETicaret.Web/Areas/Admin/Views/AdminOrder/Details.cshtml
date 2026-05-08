@@ -1,0 +1,127 @@
+﻿@model Order
+@{
+    ViewData["Title"] = "Sipariş Detay #" + Model.Id;
+}
+
+<div class="row g-4">
+    <!-- Sipariş Bilgileri -->
+    <div class="col-lg-8">
+        <div class="checkout-card mb-4">
+            <h4><i class="bi bi-info-circle-fill text-primary-custom me-2"></i>Sipariş Bilgileri</h4>
+            <div class="row g-3 mt-1">
+                <div class="col-md-6">
+                    <small class="text-muted d-block">Sipariş No</small>
+                    <strong>#@Model.Id</strong>
+                </div>
+                <div class="col-md-6">
+                    <small class="text-muted d-block">Sipariş Tarihi</small>
+                    <strong>@Model.OrderDate.ToString("dd MMMM yyyy - HH:mm")</strong>
+                </div>
+                <div class="col-md-6">
+                    <small class="text-muted d-block">Teslimat Adresi</small>
+                    <strong>@Model.AddressDetail</strong>
+                </div>
+                <div class="col-md-6">
+                    <small class="text-muted d-block">Toplam Tutar</small>
+                    <strong style="color: var(--primary-dark); font-size: 1.2rem;">@Model.TotalAmount.ToString("N2") ₺</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ürünler -->
+        @if (Model.OrderItems != null && Model.OrderItems.Any())
+        {
+            <div class="admin-table">
+                <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-color);">
+                    <h5 style="margin: 0; font-family: var(--font-heading);">
+                        <i class="bi bi-box-seam-fill me-2"></i>Sipariş Ürünleri
+                    </h5>
+                </div>
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Ürün</th>
+                            <th>Birim Fiyat</th>
+                            <th>Adet</th>
+                            <th>Toplam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <tr>
+                                <td><strong>@item.Product?.Name</strong></td>
+                                <td>@item.UnitPrice.ToString("N2") ₺</td>
+                                <td>@item.Quantity</td>
+                                <td><strong>@((item.UnitPrice * item.Quantity).ToString("N2")) ₺</strong></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <!-- Durum Yönetimi -->
+    <div class="col-lg-4">
+        <div class="cart-summary mb-4">
+            <h4><i class="bi bi-arrow-repeat me-2"></i>Durum Güncelle</h4>
+
+            <div class="mb-3">
+                <small class="text-muted d-block mb-1">Mevcut Sipariş Durumu</small>
+                @switch (Model.OrderStatus)
+                {
+                    case OrderStatus.Pending:
+                        <span class="order-status status-pending">Beklemede</span>
+                        break;
+                    case OrderStatus.Confirmed:
+                        <span class="order-status status-confirmed">Onaylandı</span>
+                        break;
+                    case OrderStatus.Shipped:
+                        <span class="order-status status-shipped">Kargoda</span>
+                        break;
+                    case OrderStatus.Completed:
+                        <span class="order-status status-completed">Tamamlandı</span>
+                        break;
+                    case OrderStatus.Cancelled:
+                        <span class="order-status status-cancelled">İptal Edildi</span>
+                        break;
+                }
+            </div>
+
+            @if (Model.OrderStatus != OrderStatus.Cancelled && Model.OrderStatus != OrderStatus.Completed)
+            {
+                <form asp-controller="AdminOrder" asp-action="UpdateStatus" asp-area="Admin" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Yeni Durum</label>
+                        <select name="orderStatus" class="form-select"
+                                style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--bg-cream);">
+                            <option value="@OrderStatus.Pending" selected="@(Model.OrderStatus == OrderStatus.Pending)">Beklemede</option>
+                            <option value="@OrderStatus.Confirmed" selected="@(Model.OrderStatus == OrderStatus.Confirmed)">Onaylandı</option>
+                            <option value="@OrderStatus.Shipped" selected="@(Model.OrderStatus == OrderStatus.Shipped)">Kargoda</option>
+                            <option value="@OrderStatus.Completed" selected="@(Model.OrderStatus == OrderStatus.Completed)">Tamamlandı</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary-custom w-100">
+                        <i class="bi bi-check-circle-fill me-2"></i>Durumu Güncelle
+                    </button>
+                </form>
+
+                <hr />
+
+                <form asp-controller="AdminOrder" asp-action="CancelOrder" asp-area="Admin" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-danger-custom w-100" onclick="return confirm('Siparişi iptal etmek istediğinize emin misiniz?')">
+                        <i class="bi bi-x-circle-fill me-2"></i>Siparişi İptal Et
+                    </button>
+                </form>
+            }
+        </div>
+
+        <a href="/Admin/AdminOrder/Index" class="btn-outline-custom w-100 text-center d-block">
+            <i class="bi bi-arrow-left me-1"></i>Siparişlere Dön
+        </a>
+    </div>
+</div>

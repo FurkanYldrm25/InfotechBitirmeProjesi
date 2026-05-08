@@ -1,0 +1,6 @@
+@TarimETicaret.API_HostAddress = http://localhost:5173
+
+GET {{TarimETicaret.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

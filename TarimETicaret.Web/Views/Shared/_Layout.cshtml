@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Tarım Makine E-Ticaret</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <!-- Üst Bilgi Çubuğu -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="top-bar-left">
+                <span><i class="bi bi-telephone-fill"></i> +90 (555) 123 45 67</span>
+                <span class="ms-3"><i class="bi bi-envelope-fill"></i> info@tarimticaret.com</span>
+            </div>
+            <div class="top-bar-right">
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a href="/Admin/AdminHome/Index" class="top-bar-link"><i class="bi bi-gear-fill"></i> Admin Panel</a>
+                    }
+
+                    <!-- Hesabım Dropdown -->
+                    <div class="dropdown d-inline-block ms-2">
+                        <a href="#" class="top-bar-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-fill"></i> @User.Identity.Name
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" asp-controller="Account" asp-action="Profile">
+                                    <i class="bi bi-person-fill"></i> Profilim
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Order" asp-action="MyOrders">
+                                    <i class="bi bi-bag-fill"></i> Siparişlerim
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">
+                                    <i class="bi bi-key-fill"></i> Şifre Değiştir
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="bi bi-box-arrow-right"></i> Çıkış Yap
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a href="/Account/Login" class="top-bar-link"><i class="bi bi-box-arrow-in-right"></i> Giriş Yap</a>
+                    <a href="/Account/Register" class="top-bar-link ms-2"><i class="bi bi-person-plus-fill"></i> Kayıt Ol</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-tree-fill brand-icon"></i>
+                <span class="brand-text">Tarım Makine</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index"><i class="bi bi-house-fill"></i> Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Product" asp-action="Index"><i class="bi bi-box-seam-fill"></i> Ürünler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="About"><i class="bi bi-info-circle-fill"></i> Hakkımızda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Contact"><i class="bi bi-chat-dots-fill"></i> İletişim</a>
+                    </li>
+                </ul>
+                <div class="navbar-right-section d-flex align-items-center">
+                    <!-- Arama -->
+                    <form asp-controller="Product" asp-action="Index" method="get" class="search-form me-3">
+                        <div class="input-group">
+                            <input type="text" name="search" class="form-control search-input" placeholder="Ürün ara..." />
+                            <button class="btn btn-search" type="submit"><i class="bi bi-search"></i></button>
+                        </div>
+                    </form>
+                    <!-- Sepet -->
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Cart" asp-action="Index" class="cart-icon-link">
+                            <i class="bi bi-cart3"></i>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bildirim Mesajları -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="container mt-3">
+            <div class="alert alert-success alert-dismissible fade show custom-alert" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="container mt-3">
+            <div class="alert alert-danger alert-dismissible fade show custom-alert" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    }
+
+    <!-- Ana İçerik -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-brand">
+                            <h4><i class="bi bi-tree-fill"></i> Tarım Makine</h4>
+                            <p>Türkiye'nin güvenilir tarım ekipmanları tedarikçisi. Kaliteli ürünler, uygun fiyatlar ve profesyonel hizmet anlayışıyla çiftçilerimizin yanındayız.</p>
+                        </div>
+                        <div class="footer-social">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <h5 class="footer-title">Hızlı Erişim</h5>
+                        <ul class="footer-links">
+                            <li><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                            <li><a asp-controller="Product" asp-action="Index">Ürünler</a></li>
+                            <li><a asp-controller="Home" asp-action="About">Hakkımızda</a></li>
+                            <li><a asp-controller="Home" asp-action="Contact">İletişim</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="footer-title">Kategoriler</h5>
+                        <ul class="footer-links">
+                            <li><a href="/Product?categoryId=1">Toprak İşleme</a></li>
+                            <li><a href="/Product?categoryId=2">Sulama Sistemleri</a></li>
+                            <li><a href="/Product?categoryId=3">Yedek Parça</a></li>
+                            <li><a href="/Product?categoryId=4">Makine Yağları</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="footer-title">İletişim</h5>
+                        <ul class="footer-contact">
+                            <li><i class="bi bi-geo-alt-fill"></i> Organize Sanayi Bölgesi, No: 25, Pasinler/Erzurum, Türkiye</li>
+                            <li><i class="bi bi-telephone-fill"></i> +90 (555) 123 45 67</li>
+                            <li><i class="bi bi-envelope-fill"></i> bilgi@tarimticaret.com</li>
+                            <li><i class="bi bi-clock-fill"></i> Pzt - Cmt: 08:00 - 18:00</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container text-center">
+                <p>&copy; @DateTime.Now.Year Tarım Makine E-Ticaret. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

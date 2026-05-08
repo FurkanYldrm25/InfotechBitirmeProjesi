@@ -1,0 +1,90 @@
+﻿@model ProfileDto
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-person-circle me-2"></i>Profilim</h1>
+        <p>Hesap bilgilerinizi görüntüleyin ve güncelleyin.</p>
+    </div>
+</div>
+
+<div class="container" style="padding: 30px 0;">
+    <div class="row">
+        <!-- Sol Menü -->
+        <div class="col-lg-3 mb-4">
+            <div class="order-card account-menu">
+                <a asp-controller="Account" asp-action="Profile" class="account-menu-item active">
+                    <i class="bi bi-person-fill"></i> Profilim
+                </a>
+                <a asp-controller="Order" asp-action="MyOrders" class="account-menu-item">
+                    <i class="bi bi-bag-fill"></i> Siparişlerim
+                </a>
+                <a asp-controller="Account" asp-action="ChangePassword" class="account-menu-item">
+                    <i class="bi bi-key-fill"></i> Şifre Değiştir
+                </a>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="account-menu-item account-menu-logout">
+                        <i class="bi bi-box-arrow-right"></i> Çıkış Yap
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sağ İçerik -->
+        <div class="col-lg-9">
+            <div class="order-card">
+                <h4 class="mb-3" style="color: var(--primary-dark);">
+                    <i class="bi bi-person-fill me-2"></i>Profil Bilgilerim
+                </h4>
+                <hr style="border-color: var(--border-color);" />
+
+                <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+                <form asp-action="Profile" asp-controller="Account" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="FirstName" class="form-label"></label>
+                            <input asp-for="FirstName" class="form-control" />
+                            <span asp-validation-for="FirstName" class="field-validation-error"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="LastName" class="form-label"></label>
+                            <input asp-for="LastName" class="form-control" />
+                            <span asp-validation-for="LastName" class="field-validation-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label"></label>
+                        <textarea asp-for="Address" class="form-control" rows="3" placeholder="Teslimat adresiniz..."></textarea>
+                        <span asp-validation-for="Address" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="CreatedAt" class="form-label"></label>
+                        <input value="@Model.CreatedAt.ToString("dd MMMM yyyy")" class="form-control" disabled />
+                    </div>
+
+                    <button type="submit" class="btn-primary-custom">
+                        <i class="bi bi-check-lg me-2"></i>Bilgilerimi Güncelle
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

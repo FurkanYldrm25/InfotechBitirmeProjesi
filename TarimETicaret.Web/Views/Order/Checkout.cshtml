@@ -1,0 +1,100 @@
+﻿@using TarimETicaret.Entity.DTOs
+@{
+    ViewData["Title"] = "Siparişi Tamamla";
+    var cartTotal = (decimal)(ViewBag.CartTotal ?? 0m);
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-credit-card-fill me-2"></i>Siparişi Tamamla</h1>
+        <p>Teslimat ve ödeme bilgilerinizi girerek siparişinizi tamamlayın.</p>
+    </div>
+</div>
+
+<div class="container checkout-section">
+    <form asp-controller="Order" asp-action="PlaceOrder" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="row g-4">
+            <!-- Teslimat ve Ödeme Bilgileri -->
+            <div class="col-lg-8">
+                <!-- Teslimat Adresi -->
+                <div class="checkout-card mb-4">
+                    <h4><i class="bi bi-geo-alt-fill text-primary-custom me-2"></i>Teslimat Adresi</h4>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Adres Detayı</label>
+                        <textarea name="addressDetail" class="form-control" rows="3" required
+                                  placeholder="Mahalle, sokak, bina no, daire no, ilçe, il..."
+                                  style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--bg-cream);"></textarea>
+                    </div>
+                </div>
+
+                <!-- Ödeme Bilgileri -->
+                <div class="checkout-card">
+                    <h4><i class="bi bi-credit-card-2-front-fill text-primary-custom me-2"></i>Ödeme Bilgileri</h4>
+                    <p class="text-muted" style="font-size: 0.85rem;">
+                        <i class="bi bi-shield-lock-fill me-1"></i>Ödeme bilgileriniz güvenle işlenmektedir.
+                    </p>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Kart Üzerindeki İsim</label>
+                            <input type="text" name="paymentRequest.CardHolder" class="form-control" required
+                                   placeholder="Ad Soyad"
+                                   style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--bg-cream);" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Kart Numarası</label>
+                            <input type="text" name="paymentRequest.CardNumber" class="form-control" required
+                                   placeholder="0000 0000 0000 0000" maxlength="19"
+                                   style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--bg-cream);" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Son Kullanma Tarihi</label>
+                            <input type="text" name="paymentRequest.ExpiryDate" class="form-control" required
+                                   placeholder="AA/YY" maxlength="5"
+                                   style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--bg-cream);" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">CVV</label>
+                            <input type="text" name="paymentRequest.Cvv" class="form-control" required
+                                   placeholder="000" maxlength="3"
+                                   style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--bg-cream);" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sipariş Özeti -->
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h4><i class="bi bi-receipt me-2"></i>Sipariş Özeti</h4>
+
+                    <div class="d-flex justify-content-between mb-2" style="font-size: 0.92rem;">
+                        <span>Ara Toplam</span>
+                        <span>@cartTotal.ToString("N2") ₺</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2" style="font-size: 0.92rem;">
+                        <span>Kargo</span>
+                        <span class="text-success fw-semibold">Ücretsiz</span>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-semibold" style="font-size: 1.05rem;">Toplam</span>
+                        <span class="cart-total">@cartTotal.ToString("N2") ₺</span>
+                    </div>
+
+                    <button type="submit" class="btn-primary-custom w-100" style="padding: 14px; font-size: 1rem;">
+                        <i class="bi bi-lock-fill me-2"></i>Ödemeyi Tamamla
+                    </button>
+
+                    <a asp-controller="Cart" asp-action="Index" class="btn-outline-custom w-100 mt-2 text-center d-block">
+                        <i class="bi bi-arrow-left me-1"></i>Sepete Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

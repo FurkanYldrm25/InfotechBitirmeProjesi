@@ -1,0 +1,55 @@
+﻿@model Category
+@{
+    ViewData["Title"] = "Kategori Düzenle";
+    var parentCategories = ViewBag.ParentCategories as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="checkout-card">
+            <h4><i class="bi bi-pencil-fill text-primary-custom me-2"></i>Kategori Düzenle</h4>
+
+            <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+            <form asp-controller="AdminCategory" asp-action="Edit" asp-area="Admin" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="CreatedAt" />
+                <input type="hidden" asp-for="IsActive" />
+
+                <div class="row g-3 mt-2">
+                    <div class="col-12">
+                        <label asp-for="Name" class="form-label fw-semibold">Kategori Adı</label>
+                        <input asp-for="Name" class="form-control"
+                               style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--bg-cream);" />
+                        <span asp-validation-for="Name" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label fw-semibold">Açıklama (opsiyonel)</label>
+                        <textarea asp-for="Description" class="form-control" rows="3"
+                                  style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--bg-cream);"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="ParentCategoryId" class="form-label fw-semibold">Üst Kategori (opsiyonel)</label>
+                        <select asp-for="ParentCategoryId" asp-items="parentCategories" class="form-select"
+                                style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--bg-cream);">
+                            <option value="">Ana Kategori (Üst kategori yok)</option>
+                        </select>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <button type="submit" class="btn-primary-custom">
+                            <i class="bi bi-check-circle-fill me-2"></i>Değişiklikleri Kaydet
+                        </button>
+                        <a href="/Admin/AdminCategory/Index" class="btn-outline-custom ms-2">
+                            <i class="bi bi-arrow-left me-1"></i>Geri Dön
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
